@@ -19,17 +19,17 @@ const STUDIO = {
   name: "DINA EZER",
   subtitle: "Interior Design Bureau",
   tagline: "Дизайн-бюро интерьеров",
-  primary: "#8B6914",     // warm gold
+  primary: "#8B6914",
   primaryDark: "#6B5010",
-  primaryLight: "#C4A035",
+  primaryLight: "#A37D1C",
   accent: "#1a1a1a",
-  surface: "#141211",
-  surfaceLight: "#1E1C19",
-  border: "#2A2722",
-  borderLight: "#3D3830",
-  text: "#F5F0E8",
-  textMuted: "#8A8279",
-  textDim: "#5C5650",
+  surface: "#FFFFFF",
+  surfaceLight: "#F7F5F0",
+  border: "#E5E0D5",
+  borderLight: "#D4CFC2",
+  text: "#1C1917",
+  textMuted: "#6B6560",
+  textDim: "#9C9590",
 };
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -118,7 +118,7 @@ const PROJECT_STAGES = [
 ];
 
 const STAGE_STATUSES = {
-  pending:      { label: "Ожидает",           color: "#57534e", bg: "#1c1917" },
+  pending:      { label: "Ожидает",           color: "#57534e", bg: "#f5f5f4" },
   in_progress:  { label: "В работе",          color: "#f59e0b", bg: "#422006" },
   review:       { label: "На согласовании",   color: "#a78bfa", bg: "#2e1065" },
   revision:     { label: "Правки",            color: "#fb923c", bg: "#431407" },
@@ -538,7 +538,7 @@ const S = STUDIO; // shorthand
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:14px}
+html{font-size:15px}
 input,select,textarea,button{font-family:inherit}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -547,7 +547,7 @@ input,select,textarea,button{font-family:inherit}
 .au{animation:fadeUp .4s ease-out both}
 .ai{animation:fadeIn .3s ease-out both}
 .asl{animation:slideR .35s ease-out both}
-input:focus,select:focus,textarea:focus{outline:none;border-color:${S.primary}!important;box-shadow:0 0 0 3px ${S.primary}20}
+input:focus,select:focus,textarea:focus{outline:none;border-color:${S.primary}!important;box-shadow:0 0 0 3px ${S.primary}15}
 button{cursor:pointer;transition:all .15s ease}
 button:hover{filter:brightness(1.08)}
 button:active{transform:scale(.97)}
@@ -557,8 +557,8 @@ button:active{transform:scale(.97)}
 .hovrow{transition:background .12s ease}
 .hovrow:hover{background:${S.surfaceLight}!important}
 .hovcard{transition:all .2s ease}
-.hovcard:hover{border-color:${S.borderLight}!important;transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,0,0,.3)}
-.glow{box-shadow:0 0 24px ${S.primary}08,inset 0 1px 0 rgba(255,255,255,.02)}
+.hovcard:hover{border-color:${S.borderLight}!important;transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.glow{box-shadow:0 1px 3px rgba(0,0,0,.04),0 0 0 1px ${S.border}}
 .studio-logo{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:3px;text-transform:uppercase}
 `;
 
@@ -599,10 +599,10 @@ function Badge({ label, color, bg }) {
 }
 
 function Input({ label, value, onChange, type="text", span=1, rows, placeholder, ...rest }) {
-  const s = { width:"100%",background:"#0c0a09",border:"1px solid #292524",borderRadius:8,padding:"10px 12px",color:"#fafaf9",fontSize:13,resize:rows?"vertical":undefined,minHeight:rows?rows*26:undefined };
+  const s = { width:"100%",background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:8,padding:"10px 12px",color:S.text,fontSize:14,resize:rows?"vertical":undefined,minHeight:rows?rows*26:undefined };
   return (
     <div style={{ gridColumn:`span ${span}` }}>
-      {label && <label style={{ fontSize:11,fontWeight:600,color:"#78716c",marginBottom:5,display:"block",textTransform:"uppercase",letterSpacing:".4px" }}>{label}</label>}
+      {label && <label style={{ fontSize:11,fontWeight:600,color:S.textMuted,marginBottom:5,display:"block",textTransform:"uppercase",letterSpacing:".4px" }}>{label}</label>}
       {rows ? <textarea value={value||""} onChange={e=>onChange(e.target.value)} style={s} rows={rows} placeholder={placeholder} {...rest}/> : <input type={type} value={value||""} onChange={e=>onChange(e.target.value)} style={s} placeholder={placeholder} {...rest}/>}
     </div>
   );
@@ -611,7 +611,7 @@ function Input({ label, value, onChange, type="text", span=1, rows, placeholder,
 function Section({ title, children, cols=2, icon }) {
   return (
     <div>
-      <div style={{ fontSize:13,fontWeight:700,color:"#b45309",marginBottom:16,paddingBottom:10,borderBottom:"1px solid #292524",display:"flex",alignItems:"center",gap:8 }}>{icon&&<span>{icon}</span>}{title}</div>
+      <div style={{ fontSize:13,fontWeight:700,color:"#b45309",marginBottom:16,paddingBottom:10,borderBottom:`1px solid ${S.border}`,display:"flex",alignItems:"center",gap:8 }}>{icon&&<span>{icon}</span>}{title}</div>
       <div style={{ display:"grid",gridTemplateColumns:`repeat(${cols},1fr)`,gap:"14px 18px" }}>{children}</div>
     </div>
   );
@@ -619,12 +619,12 @@ function Section({ title, children, cols=2, icon }) {
 
 function InfoBlock({ title, items }) {
   return (
-    <div style={{ background:"#1c1917",border:"1px solid #292524",borderRadius:14,padding:"18px 20px" }}>
-      <div style={{ fontSize:11,fontWeight:700,color:"#78716c",marginBottom:14,textTransform:"uppercase",letterSpacing:".4px" }}>{title}</div>
+    <div style={{ background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:14,padding:"18px 20px" }}>
+      <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,marginBottom:14,textTransform:"uppercase",letterSpacing:".4px" }}>{title}</div>
       <div style={{ display:"flex",flexDirection:"column",gap:10 }}>
         {items.map(([l,v,hl],i)=>(
           <div key={i} style={{ display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8 }}>
-            <span style={{ fontSize:12,color:"#78716c",flexShrink:0 }}>{l}</span>
+            <span style={{ fontSize:12,color:S.textMuted,flexShrink:0 }}>{l}</span>
             <span style={{ fontSize:hl?17:13,fontWeight:hl?800:500,color:hl?"#b45309":"#d6d3d1",textAlign:"right",fontFamily:hl?"'JetBrains Mono'":"inherit",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{v||"—"}</span>
           </div>
         ))}
@@ -697,7 +697,7 @@ function BriefEditor({ client, onUpdate, onClose, isClientView = false }) {
     const val = answers[q.id];
     const base = lightMode
       ? { background: "#fff", border: "1px solid #e7e5e4", borderRadius: 12, padding: "16px 20px", marginBottom: 12 }
-      : { background: "#0c0a09", border: "1px solid #292524", borderRadius: 12, padding: "16px 20px", marginBottom: 10 };
+      : { background: S.surfaceLight, border: `1px solid ${S.border}`, borderRadius: 12, padding: "16px 20px", marginBottom: 10 };
     const labelColor = lightMode ? "#1c1917" : "#d6d3d1";
     const subColor = lightMode ? "#78716c" : "#57534e";
 
@@ -768,7 +768,7 @@ function BriefEditor({ client, onUpdate, onClose, isClientView = false }) {
         <span style={{ color: "#d6d3d1", fontSize: 13, fontWeight: 600 }}>Бриф</span>
       </div>
 
-      <div className="glow" style={{ background: "#1c1917", border: "1px solid #292524", borderRadius: 18, padding: "24px 28px", marginBottom: 20 }}>
+      <div className="glow" style={{ background: S.surfaceLight, border: `1px solid ${S.border}`, borderRadius: 18, padding: "24px 28px", marginBottom: 20 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <div>
             <div style={{ fontSize: 20, fontWeight: 800 }}>📊 Бриф — {client.projectType === "commercial" ? "коммерция" : "жилой интерьер"}</div>
@@ -779,7 +779,7 @@ function BriefEditor({ client, onUpdate, onClose, isClientView = false }) {
             <Btn size="sm" icon="💾" onClick={handleSave}>{saved ? "✓ Сохранено" : "Сохранить"}</Btn>
           </div>
         </div>
-        <div style={{ height: 6, background: "#292524", borderRadius: 3, marginTop: 14, overflow: "hidden" }}>
+        <div style={{ height: 6, background: S.border, borderRadius: 3, marginTop: 14, overflow: "hidden" }}>
           <div style={{ height: "100%", background: "linear-gradient(90deg,#b45309,#16a34a)", width: `${pct}%`, borderRadius: 3, transition: "width .5s" }} />
         </div>
       </div>
@@ -822,16 +822,16 @@ function ProjectFolder({ client, onUpdate, onClose }) {
   return (
     <div className="au">
       <div style={{ display:"flex",alignItems:"center",gap:8,marginBottom:20 }}>
-        <button onClick={onClose} style={{ background:"none",border:"none",color:"#78716c",fontSize:13,cursor:"pointer" }}>← Карточка клиента</button>
+        <button onClick={onClose} style={{ background:"none",border:"none",color:S.textMuted,fontSize:13,cursor:"pointer" }}>← Карточка клиента</button>
         <span style={{ color:"#44403c" }}>/</span>
-        <span style={{ color:"#d6d3d1",fontSize:13,fontWeight:600 }}>Папка проекта</span>
+        <span style={{ color:S.text,fontSize:13,fontWeight:600 }}>Папка проекта</span>
       </div>
 
-      <div className="glow" style={{ background:"#1c1917",border:"1px solid #292524",borderRadius:18,padding:"24px 28px",marginBottom:20 }}>
+      <div className="glow" style={{ background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:18,padding:"24px 28px",marginBottom:20 }}>
         <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6,flexWrap:"wrap",gap:10 }}>
           <div>
             <div style={{ fontSize:20,fontWeight:800 }}>📁 {client.companyName}</div>
-            <div style={{ fontSize:13,color:"#78716c" }}>Общая папка проекта · {totalFiles} файлов · Доступна дизайнеру и клиенту</div>
+            <div style={{ fontSize:13,color:S.textMuted }}>Общая папка проекта · {totalFiles} файлов · Доступна дизайнеру и клиенту</div>
           </div>
           <Badge label="Общий доступ" color="#22c55e" bg="#052e16" />
         </div>
@@ -839,24 +839,24 @@ function ProjectFolder({ client, onUpdate, onClose }) {
 
       {/* Add file */}
       <div style={{ display:"flex",gap:8,marginBottom:20,flexWrap:"wrap" }}>
-        <select value={newFile.folder} onChange={e=>setNewFile({...newFile,folder:e.target.value})} style={{ background:"#1c1917",border:"1px solid #292524",borderRadius:8,padding:"10px 12px",color:"#fafaf9",fontSize:12,minWidth:180 }}>
+        <select value={newFile.folder} onChange={e=>setNewFile({...newFile,folder:e.target.value})} style={{ background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:8,padding:"10px 12px",color:S.text,fontSize:12,minWidth:180 }}>
           {Object.keys(folder).map(k=><option key={k} value={k}>{folderLabels[k]||k}</option>)}
         </select>
-        <input value={newFile.name} onChange={e=>setNewFile({...newFile,name:e.target.value})} onKeyDown={e=>e.key==="Enter"&&addFile()} placeholder="Имя файла (напр. план_этажа_v2.pdf)" style={{ flex:1,minWidth:200,background:"#1c1917",border:"1px solid #292524",borderRadius:8,padding:"10px 12px",color:"#fafaf9",fontSize:12 }} />
+        <input value={newFile.name} onChange={e=>setNewFile({...newFile,name:e.target.value})} onKeyDown={e=>e.key==="Enter"&&addFile()} placeholder="Имя файла (напр. план_этажа_v2.pdf)" style={{ flex:1,minWidth:200,background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:8,padding:"10px 12px",color:S.text,fontSize:12 }} />
         <Btn onClick={addFile} icon="📎">Добавить файл</Btn>
       </div>
 
       {/* Folder tree */}
       <div style={{ display:"flex",flexDirection:"column",gap:12 }}>
         {Object.entries(folder).map(([key, files]) => (
-          <div key={key} className="hovcard" style={{ background:"#1c1917",border:"1px solid #292524",borderRadius:14,overflow:"hidden" }}>
-            <div style={{ padding:"14px 20px",display:"flex",alignItems:"center",gap:10,borderBottom:files.length>0?"1px solid #292524":"none" }}>
+          <div key={key} className="hovcard" style={{ background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:14,overflow:"hidden" }}>
+            <div style={{ padding:"14px 20px",display:"flex",alignItems:"center",gap:10,borderBottom:files.length>0?`1px solid ${S.border}`:"none" }}>
               <span style={{ fontSize:20 }}>{folderIcons[key]||"📁"}</span>
               <div style={{ flex:1 }}>
                 <div style={{ fontSize:14,fontWeight:700 }}>{folderLabels[key]||key}</div>
-                <div style={{ fontSize:11,color:"#78716c" }}>{files.length} файлов</div>
+                <div style={{ fontSize:11,color:S.textMuted }}>{files.length} файлов</div>
               </div>
-              {files.length > 0 && <Badge label={`${files.length}`} color="#78716c" bg="#292524" />}
+              {files.length > 0 && <Badge label={`${files.length}`} color="#78716c" bg={S.surfaceLight} />}
             </div>
             {files.length > 0 && (
               <div style={{ padding:"8px 12px" }}>
@@ -865,9 +865,9 @@ function ProjectFolder({ client, onUpdate, onClose }) {
                     <span style={{ fontSize:16 }}>{file.type==="pdf"?"📄":file.type==="image"?"🖼":"📎"}</span>
                     <div style={{ flex:1,minWidth:0 }}>
                       <div style={{ fontSize:12,fontWeight:500,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{file.name}</div>
-                      <div style={{ fontSize:10,color:"#57534e" }}>{fmtTime(file.addedAt)}</div>
+                      <div style={{ fontSize:10,color:S.textDim }}>{fmtTime(file.addedAt)}</div>
                     </div>
-                    <button onClick={()=>removeFile(key,file.id)} style={{ background:"none",border:"none",color:"#57534e",fontSize:11,cursor:"pointer",padding:"4px 8px",borderRadius:4 }}>✕</button>
+                    <button onClick={()=>removeFile(key,file.id)} style={{ background:"none",border:"none",color:S.textDim,fontSize:11,cursor:"pointer",padding:"4px 8px",borderRadius:4 }}>✕</button>
                   </div>
                 ))}
               </div>
@@ -909,7 +909,7 @@ function ClientPortal({ client, stage, onApprove, onRevision, onClose, settings 
         <div style={{ padding:"22px 32px 16px",borderBottom:"1px solid #e7e5e4",background:"linear-gradient(135deg,#fffbeb,#fef3c7)" }}>
           <div style={{ fontSize:11,fontWeight:600,color:"#92400e",textTransform:"uppercase",letterSpacing:".5px",marginBottom:6 }}>Согласование этапа</div>
           <div style={{ fontSize:22,fontWeight:800,color:"#1c1917",marginBottom:4 }}>{stage.icon} {stage.name}</div>
-          <div style={{ fontSize:13,color:"#78716c" }}>Договор №{client.contractNumber} · {client.address}</div>
+          <div style={{ fontSize:13,color:S.textMuted }}>Договор №{client.contractNumber} · {client.address}</div>
         </div>
         <div style={{ padding:"24px 32px" }}>
           {/* Status banner */}
@@ -921,13 +921,13 @@ function ClientPortal({ client, stage, onApprove, onRevision, onClose, settings 
 
           {/* Files */}
           <div style={{ marginBottom:18 }}>
-            <div style={{ fontSize:12,fontWeight:700,color:"#57534e",textTransform:"uppercase",letterSpacing:".4px",marginBottom:10 }}>Материалы</div>
-            {stage.files.length===0?<div style={{ padding:"24px",background:"#f5f5f4",borderRadius:12,textAlign:"center",color:"#a8a29e",fontSize:13 }}>Файлы не загружены</div>:
+            <div style={{ fontSize:12,fontWeight:700,color:S.textDim,textTransform:"uppercase",letterSpacing:".4px",marginBottom:10 }}>Материалы</div>
+            {stage.files.length===0?<div style={{ padding:"24px",background:"#f5f5f4",borderRadius:12,textAlign:"center",color:S.textMuted,fontSize:13 }}>Файлы не загружены</div>:
             <div style={{ display:"flex",flexDirection:"column",gap:6 }}>
               {stage.files.map((f,i)=>(
                 <div key={i} style={{ display:"flex",alignItems:"center",gap:10,padding:"10px 14px",background:"#f5f5f4",borderRadius:10,border:"1px solid #e7e5e4" }}>
                   <span style={{ fontSize:20 }}>{f.type==="pdf"?"📄":f.type==="image"?"🖼":"📎"}</span>
-                  <div style={{ flex:1 }}><div style={{ fontSize:13,fontWeight:600 }}>{f.name}</div><div style={{ fontSize:11,color:"#a8a29e" }}>{fmtTime(f.addedAt)}</div></div>
+                  <div style={{ flex:1 }}><div style={{ fontSize:13,fontWeight:600 }}>{f.name}</div><div style={{ fontSize:11,color:S.textMuted }}>{fmtTime(f.addedAt)}</div></div>
                 </div>
               ))}
             </div>}
@@ -936,13 +936,13 @@ function ClientPortal({ client, stage, onApprove, onRevision, onClose, settings 
           {/* Comments */}
           {stage.comments.length>0&&(
             <div style={{ marginBottom:18 }}>
-              <div style={{ fontSize:12,fontWeight:700,color:"#57534e",textTransform:"uppercase",letterSpacing:".4px",marginBottom:10 }}>Обсуждение</div>
+              <div style={{ fontSize:12,fontWeight:700,color:S.textDim,textTransform:"uppercase",letterSpacing:".4px",marginBottom:10 }}>Обсуждение</div>
               <div style={{ display:"flex",flexDirection:"column",gap:6 }}>
                 {stage.comments.map((c,i)=>(
                   <div key={i} style={{ padding:"10px 14px",borderRadius:10,background:c.from==="designer"?"#fffbeb":"#f0f9ff",border:`1px solid ${c.from==="designer"?"#fde68a":"#bae6fd"}` }}>
                     <div style={{ display:"flex",justifyContent:"space-between",marginBottom:3 }}>
                       <span style={{ fontSize:10,fontWeight:700,color:c.from==="designer"?"#92400e":"#0369a1" }}>{c.from==="designer"?"🎨 Дизайнер":"👤 Заказчик"}</span>
-                      <span style={{ fontSize:10,color:"#a8a29e" }}>{fmtTime(c.at)}</span>
+                      <span style={{ fontSize:10,color:S.textMuted }}>{fmtTime(c.at)}</span>
                     </div>
                     <div style={{ fontSize:13,color:"#44403c",lineHeight:1.5 }}>{c.text}</div>
                   </div>
@@ -968,7 +968,7 @@ function ClientPortal({ client, stage, onApprove, onRevision, onClose, settings 
                 <textarea value={comment} onChange={e=>setComment(e.target.value)} placeholder={mode==="approve"?"Комментарий (необязательно)...":"Подробно опишите что изменить..."} style={{ width:"100%",minHeight:80,padding:12,borderRadius:10,border:"1px solid #d6d3d1",fontSize:13,resize:"vertical",fontFamily:"inherit" }}/>
                 <div style={{ display:"flex",gap:8,marginTop:12 }}>
                   <button onClick={()=>{mode==="approve"?onApprove(comment):onRevision(comment);setComment("");setMode(null)}} style={{ padding:"10px 20px",borderRadius:10,border:"none",background:mode==="approve"?"#16a34a":"#ea580c",color:"#fff",fontSize:13,fontWeight:700,cursor:"pointer" }}>{mode==="approve"?"Подтвердить":"Отправить правки"}</button>
-                  <button onClick={()=>{setMode(null);setComment("")}} style={{ padding:"10px 16px",borderRadius:10,border:"1px solid #d6d3d1",background:"#fff",color:"#78716c",fontSize:13,cursor:"pointer" }}>Отмена</button>
+                  <button onClick={()=>{setMode(null);setComment("")}} style={{ padding:"10px 16px",borderRadius:10,border:"1px solid #d6d3d1",background:"#fff",color:S.textMuted,fontSize:13,cursor:"pointer" }}>Отмена</button>
                 </div>
               </div>
             </div>
@@ -1039,9 +1039,9 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
   return (
     <div className="au">
       <div style={{ display:"flex",alignItems:"center",gap:8,marginBottom:20 }}>
-        <button onClick={onBack} style={{ background:"none",border:"none",color:"#78716c",fontSize:13,cursor:"pointer" }}>← Карточка клиента</button>
+        <button onClick={onBack} style={{ background:"none",border:"none",color:S.textMuted,fontSize:13,cursor:"pointer" }}>← Карточка клиента</button>
         <span style={{ color:"#44403c" }}>/</span>
-        <span style={{ color:"#d6d3d1",fontSize:13,fontWeight:600 }}>Этапы проекта</span>
+        <span style={{ color:S.text,fontSize:13,fontWeight:600 }}>Этапы проекта</span>
       </div>
 
       {/* Progress header */}
@@ -1089,7 +1089,7 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
               <div key={phase.id} style={{ marginBottom:8 }}>
                 <div style={{ fontSize:11,fontWeight:700,color:phase.color,textTransform:"uppercase",letterSpacing:".5px",padding:"8px 12px",display:"flex",justifyContent:"space-between",alignItems:"center" }}>
                   <span>{phase.name}</span>
-                  <span style={{ fontSize:10,color:"#57534e" }}>{phaseApproved}/{phaseStages.length}</span>
+                  <span style={{ fontSize:10,color:S.textDim }}>{phaseApproved}/{phaseStages.length}</span>
                 </div>
                 {phaseStages.map(stage => {
                   const st = STAGE_STATUSES[stage.status];
@@ -1097,7 +1097,7 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
                   return (
                     <div key={stage.id} className="hovcard" onClick={()=>setSel(stage)} style={{
                       padding:"12px 14px",borderRadius:10,cursor:"pointer",marginBottom:2,
-                      background:isSel?"#292524":"#1c1917",
+                      background:isSel?S.surfaceLight:S.surface,
                       border:`1px solid ${isSel?"#44403c":"transparent"}`,
                       display:"flex",alignItems:"center",gap:10,
                     }}>
@@ -1106,7 +1106,7 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
                         <div style={{ fontSize:12,fontWeight:600,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{stage.name}</div>
                         <div style={{ display:"flex",alignItems:"center",gap:6,marginTop:2 }}>
                           <Badge label={st.label} color={st.color} bg={st.bg} />
-                          {stage.files.length>0&&<span style={{ fontSize:10,color:"#78716c" }}>📎{stage.files.length}</span>}
+                          {stage.files.length>0&&<span style={{ fontSize:10,color:S.textMuted }}>📎{stage.files.length}</span>}
                           {stage.cost>0&&<span style={{ fontSize:10,color:S.primaryLight }}>💰</span>}
                         </div>
                       </div>
@@ -1121,7 +1121,7 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
 
         {/* Detail panel */}
         {selected && (
-          <div className="asl" style={{ background:"#1c1917",border:"1px solid #292524",borderRadius:16,padding:24,overflow:"auto",maxHeight:"calc(100vh - 250px)" }}>
+          <div className="asl" style={{ background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:16,padding:24,overflow:"auto",maxHeight:"calc(100vh - 250px)" }}>
             <div style={{ display:"flex",justifyContent:"space-between",alignItems:"start",marginBottom:20,flexWrap:"wrap",gap:10 }}>
               <div>
                 <div style={{ fontSize:18,fontWeight:800,marginBottom:6 }}>{selected.icon} {selected.name}</div>
@@ -1132,10 +1132,10 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
 
             {/* Status controls */}
             <div style={{ marginBottom:18 }}>
-              <div style={{ fontSize:11,fontWeight:700,color:"#78716c",textTransform:"uppercase",marginBottom:8 }}>Статус</div>
+              <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,textTransform:"uppercase",marginBottom:8 }}>Статус</div>
               <div style={{ display:"flex",gap:5,flexWrap:"wrap" }}>
                 {Object.entries(STAGE_STATUSES).map(([k,v])=>(
-                  <button key={k} onClick={()=>updateStage(selected.id,{status:k,sentToClient:k==="review",_action:`status_${k}`,_detail:`→ ${v.label}`})} style={{ padding:"5px 12px",borderRadius:7,fontSize:11,fontWeight:600,background:selected.status===k?v.bg:"transparent",color:selected.status===k?v.color:"#57534e",border:`1px solid ${selected.status===k?v.color+"40":"#292524"}`,cursor:"pointer" }}>{v.label}</button>
+                  <button key={k} onClick={()=>updateStage(selected.id,{status:k,sentToClient:k==="review",_action:`status_${k}`,_detail:`→ ${v.label}`})} style={{ padding:"5px 12px",borderRadius:7,fontSize:11,fontWeight:600,background:selected.status===k?v.bg:"transparent",color:selected.status===k?v.color:S.textDim,border:`1px solid ${selected.status===k?v.color+"40":S.border}`,cursor:"pointer" }}>{v.label}</button>
                 ))}
               </div>
             </div>
@@ -1143,7 +1143,7 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
             {/* Assignee + Cost */}
             <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:18 }}>
               <div>
-                <div style={{ fontSize:11,fontWeight:700,color:"#78716c",textTransform:"uppercase",marginBottom:6 }}>Исполнитель</div>
+                <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,textTransform:"uppercase",marginBottom:6 }}>Исполнитель</div>
                 <select value={selected.assigneeId||""} onChange={e=>{updateStage(selected.id,{assigneeId:e.target.value||null,_action:"assignee_changed",_detail:`Назначен: ${team.find(t=>t.id===e.target.value)?.name||"—"}`})}} style={{ width:"100%",background:S.surface,border:`1px solid ${S.border}`,borderRadius:7,padding:"8px 10px",color:S.text,fontSize:12 }}>
                   <option value="">— Не назначен —</option>
                   {team.map(m=>{const r=ROLES[m.role]||{};return <option key={m.id} value={m.id}>{r.icon} {m.name} ({r.label}){m.type==="outsource"?" · аутсорс":""}</option>})}
@@ -1164,7 +1164,7 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
                 })()}
               </div>
               <div>
-                <div style={{ fontSize:11,fontWeight:700,color:"#78716c",textTransform:"uppercase",marginBottom:6 }}>Затраты и время</div>
+                <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,textTransform:"uppercase",marginBottom:6 }}>Затраты и время</div>
                 <div style={{ display:"flex",gap:4,marginBottom:6 }}>
                   <input type="number" value={selected.cost||""} onChange={e=>{updateStage(selected.id,{cost:Number(e.target.value)||0,_action:"cost_updated",_detail:`Затраты: ${e.target.value}`})}} placeholder="0" style={{ flex:1,background:S.surface,border:`1px solid ${S.border}`,borderRadius:7,padding:"8px 10px",color:S.text,fontSize:12 }}/>
                   <select value={selected.costCurrency||"RUB"} onChange={e=>updateStage(selected.id,{costCurrency:e.target.value})} style={{ background:S.surface,border:`1px solid ${S.border}`,borderRadius:7,padding:"8px 6px",color:S.text,fontSize:11,width:60 }}>
@@ -1184,37 +1184,37 @@ function StagePanel({ client, team, settings, flash, onUpdate, onBack }) {
 
             {/* Files */}
             <div style={{ marginBottom:18 }}>
-              <div style={{ fontSize:11,fontWeight:700,color:"#78716c",textTransform:"uppercase",marginBottom:8 }}>Файлы</div>
+              <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,textTransform:"uppercase",marginBottom:8 }}>Файлы</div>
               {selected.files.map((file,i)=>(
-                <div key={i} style={{ display:"flex",alignItems:"center",gap:8,padding:"8px 10px",background:"#0c0a09",borderRadius:8,border:"1px solid #292524",marginBottom:4 }}>
+                <div key={i} style={{ display:"flex",alignItems:"center",gap:8,padding:"8px 10px",background:S.surfaceLight,borderRadius:8,border:`1px solid ${S.border}`,marginBottom:4 }}>
                   <span style={{ fontSize:16 }}>{file.type==="pdf"?"📄":file.type==="image"?"🖼":"📎"}</span>
-                  <div style={{ flex:1 }}><div style={{ fontSize:12,fontWeight:500 }}>{file.name}</div><div style={{ fontSize:10,color:"#57534e" }}>{fmtTime(file.addedAt)}</div></div>
+                  <div style={{ flex:1 }}><div style={{ fontSize:12,fontWeight:500 }}>{file.name}</div><div style={{ fontSize:10,color:S.textDim }}>{fmtTime(file.addedAt)}</div></div>
                 </div>
               ))}
               <div style={{ display:"flex",gap:6,marginTop:6 }}>
-                <input value={newFileName} onChange={e=>setNewFileName(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addFile(selected.id)} placeholder="имя_файла.pdf" style={{ flex:1,background:"#0c0a09",border:"1px solid #292524",borderRadius:7,padding:"7px 10px",color:"#fafaf9",fontSize:11 }}/>
+                <input value={newFileName} onChange={e=>setNewFileName(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addFile(selected.id)} placeholder="имя_файла.pdf" style={{ flex:1,background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:7,padding:"7px 10px",color:S.text,fontSize:11 }}/>
                 <Btn size="sm" variant="secondary" onClick={()=>addFile(selected.id)} icon="📎">Добавить</Btn>
               </div>
             </div>
 
             {/* Comments */}
             <div style={{ marginBottom:18 }}>
-              <div style={{ fontSize:11,fontWeight:700,color:"#78716c",textTransform:"uppercase",marginBottom:8 }}>Обсуждение</div>
+              <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,textTransform:"uppercase",marginBottom:8 }}>Обсуждение</div>
               {selected.comments.length>0&&(
                 <div style={{ display:"flex",flexDirection:"column",gap:6,marginBottom:8,maxHeight:220,overflow:"auto" }}>
                   {selected.comments.map((c,i)=>(
                     <div key={i} style={{ padding:"8px 12px",borderRadius:8,background:c.from==="designer"?"#422006":"#0c4a6e",border:`1px solid ${c.from==="designer"?"#92400e30":"#0369a130"}` }}>
                       <div style={{ display:"flex",justifyContent:"space-between",marginBottom:2 }}>
                         <span style={{ fontSize:10,fontWeight:700,color:c.from==="designer"?"#fbbf24":"#7dd3fc" }}>{c.from==="designer"?"Вы":"Заказчик"}</span>
-                        <span style={{ fontSize:9,color:"#57534e" }}>{fmtTime(c.at)}</span>
+                        <span style={{ fontSize:9,color:S.textDim }}>{fmtTime(c.at)}</span>
                       </div>
-                      <div style={{ fontSize:12,color:"#d6d3d1",lineHeight:1.4 }}>{c.text}</div>
+                      <div style={{ fontSize:12,color:S.text,lineHeight:1.4 }}>{c.text}</div>
                     </div>
                   ))}
                 </div>
               )}
               <div style={{ display:"flex",gap:6 }}>
-                <input value={dComment} onChange={e=>setDComment(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addComment(selected.id)} placeholder="Комментарий..." style={{ flex:1,background:"#0c0a09",border:"1px solid #292524",borderRadius:7,padding:"7px 10px",color:"#fafaf9",fontSize:11 }}/>
+                <input value={dComment} onChange={e=>setDComment(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addComment(selected.id)} placeholder="Комментарий..." style={{ flex:1,background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:7,padding:"7px 10px",color:S.text,fontSize:11 }}/>
                 <Btn size="sm" onClick={()=>addComment(selected.id)} icon="💬">Отправить</Btn>
               </div>
             </div>
@@ -1724,22 +1724,22 @@ function ClientForm({ client, onSave, onCancel }) {
   const tp = Number(form.totalPrice)||0;
 
   return (
-    <div className="au" style={{ background:"#1c1917",border:"1px solid #292524",borderRadius:18,padding:28 }}>
+    <div className="au" style={{ background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:18,padding:28 }}>
       <h2 style={{ fontSize:20,fontWeight:800,marginBottom:28 }}>{client.id?"✏️ Редактирование":"➕ Новый клиент"}</h2>
       <div style={{ display:"flex",flexDirection:"column",gap:28 }}>
         <Section title="Договор" icon="📝">
           <Input label="Номер" value={form.contractNumber} onChange={v=>set("contractNumber",v)}/>
           <Input label="Дата" type="date" value={form.contractDate} onChange={v=>set("contractDate",v)}/>
           <div>
-            <label style={{ fontSize:11,fontWeight:600,color:"#78716c",marginBottom:5,display:"block",textTransform:"uppercase",letterSpacing:".4px" }}>Тип проекта</label>
-            <select value={form.projectType||"residential"} onChange={e=>set("projectType",e.target.value)} style={{ width:"100%",background:"#0c0a09",border:"1px solid #292524",borderRadius:8,padding:"10px 12px",color:"#fafaf9",fontSize:13 }}>
+            <label style={{ fontSize:11,fontWeight:600,color:S.textMuted,marginBottom:5,display:"block",textTransform:"uppercase",letterSpacing:".4px" }}>Тип проекта</label>
+            <select value={form.projectType||"residential"} onChange={e=>set("projectType",e.target.value)} style={{ width:"100%",background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:8,padding:"10px 12px",color:S.text,fontSize:13 }}>
               <option value="residential">🏠 Жилой интерьер</option>
               <option value="commercial">🏢 Коммерческое помещение</option>
             </select>
           </div>
           <div>
-            <label style={{ fontSize:11,fontWeight:600,color:"#78716c",marginBottom:5,display:"block",textTransform:"uppercase",letterSpacing:".4px" }}>Статус проекта</label>
-            <select value={form.status} onChange={e=>set("status",e.target.value)} style={{ width:"100%",background:"#0c0a09",border:"1px solid #292524",borderRadius:8,padding:"10px 12px",color:"#fafaf9",fontSize:13 }}>
+            <label style={{ fontSize:11,fontWeight:600,color:S.textMuted,marginBottom:5,display:"block",textTransform:"uppercase",letterSpacing:".4px" }}>Статус проекта</label>
+            <select value={form.status} onChange={e=>set("status",e.target.value)} style={{ width:"100%",background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:8,padding:"10px 12px",color:S.text,fontSize:13 }}>
               {Object.entries(CLIENT_STATUSES).map(([k,v])=><option key={k} value={k}>{v.label}</option>)}
             </select>
           </div>
@@ -1767,11 +1767,11 @@ function ClientForm({ client, onSave, onCancel }) {
           <Input label="Стоимость (₽)" type="number" value={form.totalPrice} onChange={v=>set("totalPrice",v)} span={2}/>
         </Section>
         {tp>0&&(
-          <div style={{ background:"#292524",borderRadius:14,padding:"18px 22px",border:"1px solid #44403c" }}>
-            <div style={{ fontSize:11,fontWeight:700,color:"#78716c",textTransform:"uppercase",marginBottom:12 }}>Платежи по договору</div>
+          <div style={{ background:S.border,borderRadius:14,padding:"18px 22px",border:`1px solid ${S.borderLight}` }}>
+            <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,textTransform:"uppercase",marginBottom:12 }}>Платежи по договору</div>
             <div style={{ display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:14 }}>
               {[{l:"Аванс 50%",p:.5},{l:"Промежуточный 30%",p:.3},{l:"Итоговый 20%",p:.2}].map((x,i)=>(
-                <div key={i}><div style={{ fontSize:11,color:"#a8a29e" }}>{x.l}</div><div style={{ fontSize:18,fontWeight:800,color:"#b45309",fontFamily:"'JetBrains Mono'" }}>{Math.round(tp*x.p).toLocaleString("ru-RU")} ₽</div></div>
+                <div key={i}><div style={{ fontSize:11,color:S.textMuted }}>{x.l}</div><div style={{ fontSize:18,fontWeight:800,color:"#b45309",fontFamily:"'JetBrains Mono'" }}>{Math.round(tp*x.p).toLocaleString("ru-RU")} ₽</div></div>
               ))}
             </div>
           </div>
@@ -1803,11 +1803,11 @@ function ClientDetail({ client, onEdit, onDelete, onStages, onFolder, onBrief, o
       <div style={{ display:"flex",justifyContent:"space-between",alignItems:"start",marginBottom:24,flexWrap:"wrap",gap:14 }}>
         <div>
           <div style={{ display:"flex",alignItems:"center",gap:10,marginBottom:8 }}>
-            <span style={{ fontSize:12,fontFamily:"'JetBrains Mono'",color:"#78716c",background:"#292524",padding:"3px 10px",borderRadius:6 }}>№{client.contractNumber}</span>
+            <span style={{ fontSize:12,fontFamily:"'JetBrains Mono'",color:S.textMuted,background:S.border,padding:"3px 10px",borderRadius:6 }}>№{client.contractNumber}</span>
             <Badge label={CLIENT_STATUSES[client.status]?.label||client.status} color={CLIENT_STATUSES[client.status]?.color||"#78716c"} />
           </div>
           <h2 style={{ fontSize:26,fontWeight:800,marginBottom:4 }}>{client.companyName||"—"}</h2>
-          <p style={{ color:"#a8a29e",fontSize:14 }}>{client.directorName} · {client.address}</p>
+          <p style={{ color:S.textMuted,fontSize:14 }}>{client.directorName} · {client.address}</p>
         </div>
         <div style={{ display:"flex",gap:8,flexWrap:"wrap" }}>
           <Btn variant="secondary" onClick={onEdit} icon="✏️">Редактировать</Btn>
@@ -1824,7 +1824,7 @@ function ClientDetail({ client, onEdit, onDelete, onStages, onFolder, onBrief, o
 
       {/* Phase progress */}
       {stages.length>0&&(
-        <div className="glow" style={{ background:"#1c1917",border:"1px solid #292524",borderRadius:16,padding:"20px 24px",marginBottom:18 }}>
+        <div className="glow" style={{ background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:16,padding:"20px 24px",marginBottom:18 }}>
           <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14 }}>
             <div style={{ fontSize:14,fontWeight:700 }}>Прогресс проекта — {pct}%</div>
           </div>
@@ -1834,12 +1834,12 @@ function ClientDetail({ client, onEdit, onDelete, onStages, onFolder, onBrief, o
               const pa = ps.filter(s=>s.status==="approved").length;
               const pp = ps.length?Math.round((pa/ps.length)*100):0;
               return (
-                <div key={ph.id} style={{ flex:1,minWidth:100,background:"#0c0a09",borderRadius:10,padding:"10px 12px",border:"1px solid #292524" }}>
+                <div key={ph.id} style={{ flex:1,minWidth:100,background:S.surfaceLight,borderRadius:10,padding:"10px 12px",border:`1px solid ${S.border}` }}>
                   <div style={{ fontSize:10,color:ph.color,fontWeight:700,marginBottom:4 }}>{ph.name}</div>
-                  <div style={{ height:4,background:"#292524",borderRadius:2,overflow:"hidden",marginBottom:4 }}>
+                  <div style={{ height:4,background:S.border,borderRadius:2,overflow:"hidden",marginBottom:4 }}>
                     <div style={{ height:"100%",background:ph.color,width:`${pp}%`,borderRadius:2 }}/>
                   </div>
-                  <div style={{ fontSize:10,color:"#57534e" }}>{pa}/{ps.length}</div>
+                  <div style={{ fontSize:10,color:S.textDim }}>{pa}/{ps.length}</div>
                 </div>
               );
             })}
@@ -1886,19 +1886,19 @@ function ClientDetail({ client, onEdit, onDelete, onStages, onFolder, onBrief, o
       </div>
 
       {client.notes&&(
-        <div style={{ marginTop:14,background:"#1c1917",border:"1px solid #292524",borderRadius:14,padding:"16px 20px" }}>
-          <div style={{ fontSize:11,fontWeight:700,color:"#78716c",textTransform:"uppercase",marginBottom:6 }}>Заметки</div>
-          <p style={{ fontSize:13,color:"#d6d3d1",lineHeight:1.5 }}>{client.notes}</p>
+        <div style={{ marginTop:14,background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:14,padding:"16px 20px" }}>
+          <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,textTransform:"uppercase",marginBottom:6 }}>Заметки</div>
+          <p style={{ fontSize:13,color:S.text,lineHeight:1.5 }}>{client.notes}</p>
         </div>
       )}
 
       {(client.timeline||[]).length>0&&(
-        <div style={{ marginTop:14,background:"#1c1917",border:"1px solid #292524",borderRadius:14,padding:"16px 20px" }}>
-          <div style={{ fontSize:11,fontWeight:700,color:"#78716c",textTransform:"uppercase",marginBottom:10 }}>Последние действия</div>
+        <div style={{ marginTop:14,background:S.surfaceLight,border:`1px solid ${S.border}`,borderRadius:14,padding:"16px 20px" }}>
+          <div style={{ fontSize:11,fontWeight:700,color:S.textMuted,textTransform:"uppercase",marginBottom:10 }}>Последние действия</div>
           {(client.timeline||[]).slice(-8).reverse().map(t=>(
             <div key={t.id} style={{ display:"flex",gap:10,fontSize:11,alignItems:"baseline",marginBottom:4 }}>
-              <span style={{ color:"#57534e",fontFamily:"'JetBrains Mono'",fontSize:10,flexShrink:0 }}>{fmtTime(t.at)}</span>
-              <span style={{ color:"#a8a29e" }}>{t.stageName&&<strong style={{ color:"#d6d3d1" }}>{t.stageName}: </strong>}{t.detail||t.action}</span>
+              <span style={{ color:S.textDim,fontFamily:"'JetBrains Mono'",fontSize:10,flexShrink:0 }}>{fmtTime(t.at)}</span>
+              <span style={{ color:S.textMuted }}>{t.stageName&&<strong style={{ color:S.text }}>{t.stageName}: </strong>}{t.detail||t.action}</span>
             </div>
           ))}
         </div>
@@ -1962,10 +1962,10 @@ export default function App() {
   };
 
   if(loading) return (
-    <div style={{ display:"flex",alignItems:"center",justifyContent:"center",height:"100vh",background:"#0c0a09",color:"#fafaf9",fontFamily:"'Outfit',sans-serif" }}>
+    <div style={{ display:"flex",alignItems:"center",justifyContent:"center",height:"100vh",background:S.surfaceLight,color:S.text,fontFamily:"'Outfit',sans-serif" }}>
       <div style={{ textAlign:"center" }}>
-        <div style={{ width:44,height:44,border:"3px solid #292524",borderTopColor:"#b45309",borderRadius:"50%",animation:"spin .7s linear infinite",margin:"0 auto 18px" }}/>
-        <p style={{ color:"#78716c",fontSize:14 }}>Загрузка CRM...</p>
+        <div style={{ width:44,height:44,border:`3px solid ${S.border}`,borderTopColor:"${S.primary}",borderRadius:"50%",animation:"spin .7s linear infinite",margin:"0 auto 18px" }}/>
+        <p style={{ color:S.textMuted,fontSize:14 }}>Загрузка CRM...</p>
       </div>
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
     </div>
@@ -1984,20 +1984,20 @@ export default function App() {
       <style>{CSS}</style>
       <Toast msg={toast?.msg} type={toast?.type}/>
 
-      <header style={{ padding:"12px 28px",borderBottom:`1px solid ${S.border}`,background:`linear-gradient(180deg,${S.surfaceLight},${S.surface})`,position:"sticky",top:0,zIndex:50,display:"flex",alignItems:"center",justifyContent:"space-between" }}>
+      <header style={{ padding:"14px 28px",borderBottom:`1px solid ${S.border}`,background:"#1A1917",position:"sticky",top:0,zIndex:50,display:"flex",alignItems:"center",justifyContent:"space-between" }}>
         <div style={{ display:"flex",alignItems:"center",gap:16 }}>
-          <div style={{ width:40,height:40,borderRadius:10,background:`linear-gradient(135deg,${S.primary},${S.primaryDark})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,fontWeight:800,color:"#fff",boxShadow:`0 0 24px ${S.primary}30`,letterSpacing:1 }}>DE</div>
+          <div style={{ width:40,height:40,borderRadius:10,background:`linear-gradient(135deg,${S.primary},${S.primaryDark})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,fontWeight:800,color:"#fff",letterSpacing:1 }}>DE</div>
           <div>
-            <div className="studio-logo" style={{ fontSize:15,color:S.primaryLight }}>{STUDIO.name}</div>
-            <div style={{ fontSize:9,color:S.textDim,fontWeight:500,textTransform:"uppercase",letterSpacing:"1.5px" }}>{STUDIO.subtitle}</div>
+            <div className="studio-logo" style={{ fontSize:15,color:"#C4A035" }}>{STUDIO.name}</div>
+            <div style={{ fontSize:9,color:"#888",fontWeight:500,textTransform:"uppercase",letterSpacing:"1.5px" }}>{STUDIO.subtitle}</div>
           </div>
         </div>
         <div style={{ display:"flex",gap:6,alignItems:"center" }}>
-          {view==="team"?<Btn variant="primary" size="sm" icon="👥">Команда</Btn>:<Btn variant="ghost" size="sm" icon="👥" onClick={()=>setView("team")}>Команда</Btn>}
-          <Btn variant="ghost" size="sm" icon="🏪" onClick={()=>setView("suppliers")}>Поставщики</Btn>
+          {view==="team"?<Btn variant="primary" size="sm" icon="👥">Команда</Btn>:<Btn variant="ghost" size="sm" icon="👥" onClick={()=>setView("team")} style={{color:"#ccc",borderColor:"#444"}}>Команда</Btn>}
+          <Btn variant="ghost" size="sm" icon="🏪" onClick={()=>setView("suppliers")} style={{color:"#ccc",borderColor:"#444"}}>Поставщики</Btn>
           <NotificationBell clients={clients}/>
-          {view!=="list"&&view!=="team"&&view!=="suppliers"&&<Btn variant="ghost" size="sm" onClick={()=>{setView("list");setCur(null)}}>← Проекты</Btn>}
-          <Btn variant="ghost" size="sm" onClick={async()=>{if(confirm("Сбросить на демо?")){setClients(DEMO_CLIENTS);await saveLocal(STORE_CLIENTS,DEMO_CLIENTS);flash("Сброшено","info")}}}>⟳</Btn>
+          {view!=="list"&&view!=="team"&&view!=="suppliers"&&<Btn variant="ghost" size="sm" onClick={()=>{setView("list");setCur(null)}} style={{color:"#ccc",borderColor:"#444"}}>← Проекты</Btn>}
+          <Btn variant="ghost" size="sm" onClick={async()=>{if(confirm("Сбросить на демо?")){setClients(DEMO_CLIENTS);await saveLocal(STORE_CLIENTS,DEMO_CLIENTS);flash("Сброшено","info")}}} style={{color:"#ccc",borderColor:"#444"}}>⟳</Btn>
         </div>
       </header>
 
@@ -2073,18 +2073,18 @@ export default function App() {
             </div>
 
             {filtered.length===0?(
-              <div className="au" style={{ textAlign:"center",padding:"70px 20px",color:"#78716c",background:"#1c1917",borderRadius:18,border:"1px solid #292524" }}>
+              <div className="au" style={{ textAlign:"center",padding:"70px 20px",color:S.textMuted,background:S.surfaceLight,borderRadius:18,border:`1px solid ${S.border}` }}>
                 <div style={{ fontSize:48,marginBottom:14 }}>📋</div>
-                <div style={{ fontSize:18,fontWeight:700,color:"#a8a29e" }}>Пока пусто</div>
+                <div style={{ fontSize:18,fontWeight:700,color:S.textMuted }}>Пока пусто</div>
               </div>
             ):(
-              <div style={{ background:"#1c1917",borderRadius:16,border:"1px solid #292524",overflow:"hidden" }}>
+              <div style={{ background:S.surfaceLight,borderRadius:16,border:`1px solid ${S.border}`,overflow:"hidden" }}>
                 <div style={{ overflowX:"auto" }}>
                   <table style={{ width:"100%",borderCollapse:"collapse" }}>
                     <thead>
-                      <tr style={{ borderBottom:"1px solid #292524" }}>
+                      <tr style={{ borderBottom:`1px solid ${S.border}` }}>
                         {["№","Клиент","Объект","Сумма","Затраты","Прогресс","Статус",""].map(h=>(
-                          <th key={h} style={{ padding:"13px 16px",textAlign:"left",fontSize:10,fontWeight:700,color:"#57534e",textTransform:"uppercase",letterSpacing:".6px" }}>{h}</th>
+                          <th key={h} style={{ padding:"13px 16px",textAlign:"left",fontSize:10,fontWeight:700,color:S.textDim,textTransform:"uppercase",letterSpacing:".6px" }}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -2103,10 +2103,10 @@ export default function App() {
                             <td style={{ padding:"15px 16px",fontSize:12,fontFamily:"'JetBrains Mono'",color:projectCost>0?"#fb923c":S.textDim }}>{projectCost>0?fmtMoney(projectCost):"—"}</td>
                             <td style={{ padding:"15px 16px" }}>
                               <div style={{ display:"flex",alignItems:"center",gap:8 }}>
-                                <div style={{ flex:1,height:5,background:"#292524",borderRadius:3,overflow:"hidden",minWidth:50 }}>
+                                <div style={{ flex:1,height:5,background:S.border,borderRadius:3,overflow:"hidden",minWidth:50 }}>
                                   <div style={{ height:"100%",background:pp===100?"#22c55e":"#b45309",width:`${pp}%`,borderRadius:3 }}/>
                                 </div>
-                                <span style={{ fontSize:11,fontWeight:600,color:"#78716c",fontFamily:"'JetBrains Mono'" }}>{pp}%</span>
+                                <span style={{ fontSize:11,fontWeight:600,color:S.textMuted,fontFamily:"'JetBrains Mono'" }}>{pp}%</span>
                                 {hasRevision&&<span title="Есть правки">⚠️</span>}
                                 {hasReview&&<span title="Ждёт согласования">⏳</span>}
                               </div>
